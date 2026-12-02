@@ -6,13 +6,13 @@
 # on console-script shebangs or the interpreter path. Both stages are Python 3.12 so wheels
 # (e.g. PyYAML's) are ABI-compatible.
 
-FROM registry.access.redhat.com/hi/python:3.12-builder AS builder
+FROM registry.access.redhat.com/hi/python:3.15-builder AS builder
 USER 0
 WORKDIR /src
 COPY . .
 RUN python3 -m pip install --no-cache-dir --target=/app .
 
-FROM registry.access.redhat.com/hi/python:3.12
+FROM registry.access.redhat.com/hi/python:3.15
 WORKDIR /app
 COPY --from=builder /app /app
 ENV PYTHONPATH=/app \
